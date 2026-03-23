@@ -13,7 +13,13 @@ def get_links(
     for entry in schema["links"]:
         if "subgroup" in entry:
             for link in entry["subgroup"]:
-                links[link["name"]] = link
+                # links[link["name"]] = link
+                if "name" in link:
+                    links[link["name"]] = link
+                else:
+                    if "subgroup" in link:
+                        for l in link["subgroup"]:
+                            links[l["name"]] = l
         else:
             links[entry["name"]] = entry
     return links
